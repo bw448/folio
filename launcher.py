@@ -127,7 +127,7 @@ def _alive(port: int) -> bool:
         with urlopen(f"http://{HOST}:{port}/api/home", timeout=0.8) as response:
             if response.status != 200:
                 return False
-            payload = json.loads(response.read(8000).decode("utf-8", "replace"))
+            payload = json.loads(response.read().decode("utf-8", "replace"))
             return isinstance(payload, dict) and "documents" in payload
     except Exception:  # noqa: BLE001
         return False
